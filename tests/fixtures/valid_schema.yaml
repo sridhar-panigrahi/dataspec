@@ -1,0 +1,40 @@
+schema_version: "1.0"
+
+dataset:
+  name: "Test Dataset"
+  description: "A test dataset for unit testing"
+  author: "Test Author"
+
+columns:
+  - name: "x"
+    type: "float"
+    unit: "m"
+    description: "Position"
+    required: true
+    constraints:
+      min: 0.0
+      max: 100.0
+      nullable: false
+      finite: true
+
+  - name: "y"
+    type: "float"
+    description: "Value"
+    required: true
+    constraints:
+      nullable: false
+
+  - name: "label"
+    type: "string"
+    description: "Category label"
+    required: false
+
+row_constraints:
+  min_rows: 1
+  max_rows: 1000
+
+custom_checks:
+  - name: "x_positive_sum"
+    description: "Sum of x must be positive"
+    column: "x"
+    check: "sum > 0"
