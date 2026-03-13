@@ -1,0 +1,65 @@
+schema_version: "1.0"
+
+dataset:
+  name: "Z+jets Differential Cross Section"
+  description: "Binned differential cross-section measurement for Z boson production with jets"
+  author: "ATLAS Collaboration"
+
+columns:
+  - name: "bin_low"
+    type: "float"
+    unit: "GeV"
+    description: "Lower edge of the pT bin"
+    required: true
+    constraints:
+      min: 0.0
+      nullable: false
+
+  - name: "bin_high"
+    type: "float"
+    unit: "GeV"
+    description: "Upper edge of the pT bin"
+    required: true
+    constraints:
+      min: 0.0
+      nullable: false
+
+  - name: "cross_section"
+    type: "float"
+    unit: "pb/GeV"
+    description: "Measured differential cross section"
+    required: true
+    constraints:
+      nullable: false
+      finite: true
+
+  - name: "stat_error"
+    type: "float"
+    unit: "pb/GeV"
+    description: "Statistical uncertainty"
+    required: true
+    constraints:
+      min: 0.0
+      nullable: false
+
+  - name: "syst_error"
+    type: "float"
+    unit: "pb/GeV"
+    description: "Total systematic uncertainty"
+    required: true
+    constraints:
+      min: 0.0
+      nullable: false
+
+row_constraints:
+  min_rows: 1
+
+custom_checks:
+  - name: "cross_section_positive"
+    description: "Cross section must have positive sum"
+    column: "cross_section"
+    check: "sum > 0"
+  - name: "bins_ordered"
+    description: "Bin edges must increase"
+    column: "bin_low"
+    check: "min >= 0"

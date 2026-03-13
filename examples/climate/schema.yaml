@@ -1,0 +1,54 @@
+schema_version: "1.0"
+
+dataset:
+  name: "Weather Station Readings"
+  description: "Daily temperature, humidity, and pressure measurements from ground stations"
+  author: "Climate Research Lab"
+
+columns:
+  - name: "station_id"
+    type: "string"
+    description: "Weather station identifier"
+    required: true
+    constraints:
+      nullable: false
+
+  - name: "temperature"
+    type: "float"
+    unit: "Celsius"
+    description: "Daily mean temperature"
+    required: true
+    constraints:
+      min: -60.0
+      max: 60.0
+      nullable: false
+      finite: true
+
+  - name: "humidity"
+    type: "float"
+    unit: "%"
+    description: "Relative humidity"
+    required: true
+    constraints:
+      min: 0.0
+      max: 100.0
+      nullable: false
+
+  - name: "pressure"
+    type: "float"
+    unit: "hPa"
+    description: "Atmospheric pressure"
+    required: true
+    constraints:
+      min: 870.0
+      max: 1084.0
+      nullable: false
+
+row_constraints:
+  min_rows: 1
+
+custom_checks:
+  - name: "temperature_reasonable"
+    description: "Mean temperature should be in habitable range"
+    column: "temperature"
+    check: "mean > -50"
